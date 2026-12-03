@@ -293,7 +293,7 @@ function drawLane() {
       }
     }
   }
-  const car = (w) => el("span", { class: "car", style: `--h:${Math.max(0, 140 - w * 14)}`, title: `waiting ${fmt(w, 1)} min` });
+  const car = (w) => el("span", { class: "car", style: `--h:${Math.max(30, 140 - w * 14)}`, title: `waiting ${fmt(w, 1)} min` });
   const parts = [];
   parts.push(el("div", { class: "seg-box street" }, el("div", { class: "lbl", text: dt ? "On the street" : "Still in parking spaces" }),
     el("div", { class: "cars" }, overflow.slice(0, 24).map(car), overflow.length > 24 ? el("b", { text: `+${overflow.length - 24}` }) : null)));
@@ -307,7 +307,7 @@ function drawLane() {
     parts.push(el("div", { class: "seg-box srv" }, el("div", { class: "lbl", text: sLabel }), el("div", { class: "cars" }, serv)));
   });
   $("lane").replaceChildren(...parts);
-  $("laneNote").textContent = `${gone} cars have left · ${lost} drove away · colour shows how long each car has waited (green short, red long). A car that finished but has no room ahead stays in its spot and blocks it.`;
+  $("laneNote").textContent = `${gone} cars have left · ${lost} drove away · colour shows how long each car has waited (green short, orange long). A car that finished but has no room ahead stays in its spot and blocks it.`;
 }
 
 // ================================================================== FORECAST
@@ -541,7 +541,7 @@ function drawOverlay(boxes) {
   const s = settings();
   ctx.save();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = "#ff4d4d";
+  ctx.strokeStyle = "#cdf23b";
   ctx.beginPath();
   if (s.direction === "vertical") { ctx.moveTo(s.line * w, s.zone[0] * h); ctx.lineTo(s.line * w, h); }
   else { ctx.moveTo(s.zone[0] * w, s.line * h); ctx.lineTo(w, s.line * h); }
@@ -600,7 +600,7 @@ async function openVideo(src, name) {
     await seek(Math.min(1, video.duration / 2));
     redraw();
     $("camRun").disabled = false;
-    $("camStatus").textContent = `${name}: ${fmt(video.duration, 0)} s. Set the red line across the cars' path, then count.`;
+    $("camStatus").textContent = `${name}: ${fmt(video.duration, 0)} s. Set the lime line across the cars' path, then count.`;
   } catch (err) {
     $("camStatus").textContent = "Could not open the video: " + err.message;
   }
