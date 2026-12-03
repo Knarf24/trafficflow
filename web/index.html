@@ -7,6 +7,7 @@
   <meta name="description" content="Simulate drive-through and parking-lot queues car by car, forecast arrivals with machine learning, plan staff and count cars from video. Python running in your browser.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workzone.css">
 </head>
 <body>
   <header class="top">
@@ -165,7 +166,7 @@
     <section data-panel="cam" hidden>
       <div class="block">
         <h2>Count cars from a video or photo</h2>
-        <p class="small">A pretrained vehicle detector (NanoDet-Plus, COCO classes car, motorcycle, bus, truck) runs in Python with OpenCV on this device. Videos are stepped through 4 frames per second; each car is tracked and counted once when it crosses the red line. Nothing is uploaded.</p>
+        <p class="small">A pretrained vehicle detector (NanoDet-Plus, COCO classes car, motorcycle, bus, truck) runs in Python with OpenCV on this device. Videos are stepped through 4 frames per second; each car is tracked and counted once when it crosses the lime line. Nothing is uploaded.</p>
         <div class="row wrap">
           <button id="camSample">Use the sample clip</button>
           <label class="filebtn">Choose a video<input type="file" id="camVideo" accept="video/*" hidden></label>

@@ -5,7 +5,7 @@
 const APP = "trafficflow";
 const PYODIDE_VERSION = "dev"; // build_site.sh writes the real version here (from pyodide/package.json)
 const SHARED = "pyodide-" + PYODIDE_VERSION;
-const OWN = APP + "-files-v1";
+const OWN = APP + "-files-v2";
 const SLOW_MS = 4000;
 const OLD = []; // caches from the earlier version of this file
 
