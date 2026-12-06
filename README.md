@@ -58,6 +58,17 @@ Each plan is scored on the day's *actual* arrivals with fresh random seeds. Thes
 
 Planning from any forecast cuts the modelled cost by about 22% compared with a flat rota. The ML forecast's better accuracy has **not** yet turned into cheaper staffing than planning from last week's counts: it was cheaper on 6 of 14 days, and $5 per day more expensive on average. Hindsight shows there is about $90 per day still to gain. Cost assumptions: $16/hour wage, $0.30 per minute of customer waiting, $6 per lost car, $1 per car-minute on the street. All of these can be changed in the app.
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="TrafficFlow architecture: the site manager opens the web page served by GitHub Pages. The page sends messages to a web worker, which runs the trafficflow Python package (simulation, forecast, planner) with Pyodide and, on demand, the OpenCV car counter with the NanoDet-Plus detector. The worker loads the practice data and trained models at start; training scripts run on a desktop write those models. The page fetches live weather from Open-Meteo." width="640">
+</picture>
+
+Everything runs in the visitor's browser: a web worker runs the Python package with Pyodide, and the car counter loads only when that tab is opened. Training happens offline and ships as `web/data/models.json`.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/trafficflow.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `cd0368e`.
+
 ## Honest limits
 
 - The forecasting data is synthetic. Service times and site sizes are assumptions you can change, not measurements. Nothing has been calibrated against a real site.
