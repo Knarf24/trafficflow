@@ -1,0 +1,320 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "TrafficFlow: how it works",
+  "output": "trafficflow.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "feedback_links": false,
+  "repository": {
+   "url": "https://github.com/knarf24/trafficflow",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "cd0368e9564ae38bc9e3e9e0c3a09469320f3eff"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "external",
+   "label": "Site manager",
+   "sublabel": "any browser"
+  },
+  {
+   "id": "page",
+   "type": "frontend",
+   "label": "Web page",
+   "sublabel": "main.js + SVG charts",
+   "explanation": "Four tabs (Simulate, Forecast, Staff planner, Car counter). It sends every calculation to the worker and draws the results as hand-written SVG charts.",
+   "sources": [
+    {
+     "path": "web/main.js",
+     "line": 10,
+     "end_line": 10,
+     "label": "starts worker"
+    },
+    {
+     "path": "web/charts.js",
+     "line": 1,
+     "end_line": 20
+    }
+   ]
+  },
+  {
+   "id": "worker",
+   "type": "backend",
+   "label": "Web worker",
+   "sublabel": "worker.js",
+   "explanation": "Runs Python in a background thread so the page stays smooth. Loads the package, the practice data and the trained models, then answers call / frame / photo messages.",
+   "sources": [
+    {
+     "path": "web/worker.js",
+     "line": 1,
+     "end_line": 39
+    },
+    {
+     "path": "web/worker.js",
+     "line": 55,
+     "end_line": 82,
+     "label": "message loop"
+    }
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "backend",
+   "label": "trafficflow package",
+   "sublabel": "sim · forecast · planner",
+   "explanation": "Car-by-car discrete-event simulation, the forecast models exported from training, and the shift-by-shift staff planner, behind one call(name, json) entry point. The same code is run by the tests.",
+   "sources": [
+    {
+     "path": "trafficflow/api.py",
+     "line": 1,
+     "end_line": 20
+    },
+    {
+     "path": "trafficflow/api.py",
+     "line": 113,
+     "end_line": 121,
+     "label": "call()"
+    }
+   ]
+  },
+  {
+   "id": "vision",
+   "type": "backend",
+   "label": "Car counter",
+   "sublabel": "vision.py · OpenCV dnn",
+   "explanation": "Loaded only when the Car counter tab is used: OpenCV and NumPy are fetched, the NanoDet-Plus detector finds vehicles in each frame and each car is counted once as it crosses a line.",
+   "sources": [
+    {
+     "path": "trafficflow/vision.py",
+     "line": 38,
+     "end_line": 50
+    },
+    {
+     "path": "trafficflow/vision.py",
+     "line": 98,
+     "end_line": 110
+    },
+    {
+     "path": "web/worker.js",
+     "line": 41,
+     "end_line": 53,
+     "label": "loaded on demand"
+    }
+   ]
+  },
+  {
+   "id": "cache",
+   "type": "database",
+   "label": "On-device cache",
+   "sublabel": "sw.js + pyfast.js",
+   "sources": [
+    {
+     "path": "web/sw.js",
+     "line": 1,
+     "end_line": 10
+    },
+    {
+     "path": "web/pyfast.js",
+     "line": 1,
+     "end_line": 6
+    },
+    {
+     "path": "web/main.js",
+     "line": 781,
+     "end_line": 781,
+     "label": "registered by page"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "type": "database",
+   "label": "Practice data + models",
+   "sublabel": "CSV + models.json",
+   "sources": [
+    {
+     "path": "web/worker.js",
+     "line": 21,
+     "end_line": 21
+    },
+    {
+     "path": "data/synthetic_drive_through.csv",
+     "line": 1,
+     "end_line": 2
+    }
+   ]
+  },
+  {
+   "id": "onnx",
+   "type": "database",
+   "label": "Vehicle detector",
+   "sublabel": "NanoDet-Plus ONNX",
+   "sources": [
+    {
+     "path": "web/worker.js",
+     "line": 47,
+     "end_line": 49
+    },
+    {
+     "path": "models"
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "type": "backend",
+   "label": "Training scripts",
+   "sublabel": "scikit-learn, desktop",
+   "explanation": "Run by hand, not in the browser: make_data.py writes the synthetic 14-week data, train.py fits and scores the models and exports web/data/models.json, evaluate_planner.py checks the planner on 14 held-out days.",
+   "sources": [
+    {
+     "path": "training/make_data.py",
+     "line": 100,
+     "end_line": 115
+    },
+    {
+     "path": "training/train.py",
+     "line": 180,
+     "end_line": 204
+    }
+   ]
+  },
+  {
+   "id": "meteo",
+   "type": "external",
+   "label": "Open-Meteo",
+   "sublabel": "live weather, no key",
+   "sources": [
+    {
+     "path": "web/main.js",
+     "line": 396,
+     "end_line": 404
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "type": "cloud",
+   "label": "GitHub Pages",
+   "sublabel": "built by Actions",
+   "sources": [
+    {
+     "path": ".github/workflows/pages.yml",
+     "line": 1,
+     "end_line": 39
+    },
+    {
+     "path": "build_site.sh",
+     "line": 1,
+     "end_line": 15
+    }
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Runs in the visitor's browser",
+   "wraps": [
+    "page",
+    "worker",
+    "engine",
+    "vision",
+    "cache"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "use",
+   "from": "user",
+   "to": "page",
+   "label": "opens",
+   "variant": "emphasis"
+  },
+  {
+   "id": "serve",
+   "from": "site",
+   "to": "page",
+   "label": "serves"
+  },
+  {
+   "id": "ask",
+   "from": "page",
+   "to": "worker",
+   "label": "messages",
+   "variant": "emphasis"
+  },
+  {
+   "id": "run",
+   "from": "worker",
+   "to": "engine",
+   "label": "call()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "frames",
+   "from": "worker",
+   "to": "vision",
+   "label": "video frames",
+   "variant": "dashed"
+  },
+  {
+   "id": "keep",
+   "from": "worker",
+   "to": "cache",
+   "label": "fast start"
+  },
+  {
+   "id": "loaddata",
+   "from": "data",
+   "to": "worker",
+   "label": "loaded at start"
+  },
+  {
+   "id": "loadmodel",
+   "from": "onnx",
+   "to": "worker",
+   "label": "on demand",
+   "variant": "dashed"
+  },
+  {
+   "id": "export",
+   "from": "training",
+   "to": "data",
+   "label": "writes"
+  },
+  {
+   "id": "weather",
+   "from": "page",
+   "to": "meteo",
+   "label": "forecast",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "In the browser",
+   "items": [
+    "All Python runs in a Web Worker with Pyodide; nothing is uploaded",
+    "OpenCV and the detector load only when the Car counter is opened"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Honest limits",
+   "items": [
+    "The forecasting data is synthetic (training/make_data.py)",
+    "Models are trained offline and shipped as models.json"
+   ]
+  }
+ ]
+}
