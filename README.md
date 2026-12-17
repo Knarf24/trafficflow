@@ -98,7 +98,7 @@ sh build_site.sh && python -m http.server -d _site 8000   # then open http://loc
 
 ## Built from
 
-The app combines ideas from GeeksforGeeks Python projects, rebuilt for the browser: [Vehicle Detection in a Video frame](https://www.geeksforgeeks.org/python/opencv-python-program-vehicle-detection-video-frame/) and [Scraping Weather Data](https://www.geeksforgeeks.org/python/scraping-weather-data-using-python-to-get-umbrella-reminder-on-email/), together with queue simulation and scikit-learn regression. It continues an earlier JavaScript prototype (FlowLab), which estimated average queue size with a fluid model. This version adds per-vehicle simulation, finite waiting spaces and blocking, real waiting times, ML forecasting and staffing search. The tests check that it reproduces FlowLab's simple analytic cases.
+The app combines vehicle detection, weather data, queue simulation and machine-learning forecasting. It continues an earlier JavaScript prototype (FlowLab), which estimated average queue size with a fluid model. This version adds per-vehicle simulation, finite waiting spaces and blocking, real waiting times, ML forecasting and staffing search. The tests check that it reproduces FlowLab's simple analytic cases.
 
 ## Fast loading
 

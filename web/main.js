@@ -737,8 +737,8 @@ function aboutText() {
 <li>The detector was not trained or checked on this footage. Overhead views, night, rain and cars hidden behind others cause missed or double counts. A 30-second clip gives only a rough hourly rate.</li>
 <li>The planner searches shift by shift (greedy), ignores breaks and minimum shift lengths, and assumes extra crew scale linearly.</li>
 </ul>
-<h3>Built from</h3>
-<p>Ideas from GeeksforGeeks Python projects, rebuilt and combined: <a href="https://www.geeksforgeeks.org/python/opencv-python-program-vehicle-detection-video-frame/" target="_blank" rel="noopener">Vehicle Detection in a Video frame</a> and <a href="https://www.geeksforgeeks.org/python/scraping-weather-data-using-python-to-get-umbrella-reminder-on-email/" target="_blank" rel="noopener">Scraping Weather Data</a>, together with queue simulation and scikit-learn regression. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Sample clip from Wikimedia Commons (CC BY 4.0). Python runs in the browser with <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a>.</p>`;
+<h3>Tools used</h3>
+<p>Python (running in the browser with Pyodide), NumPy, OpenCV with the NanoDet-Plus detector, scikit-learn for model training, JavaScript, and Open-Meteo for weather data.</p>`;
 }
 
 // ================================================================== start
